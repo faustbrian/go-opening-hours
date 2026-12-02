@@ -16,7 +16,7 @@ func scheduleWithMonday(t testing.TB, ranges ...openinghours.Range) openinghours
 	}
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "UTC",
-		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: rule},
+		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: rule}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -73,7 +73,7 @@ func TestCompositionRequiresMatchingTimezones(t *testing.T) {
 	rule, _ := openinghours.OpenRanges([]openinghours.Range{mustRange(t, 9, 0, 12, 0)}, openinghours.RejectOverlap)
 	right, _ := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "Europe/Helsinki",
-		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: rule},
+		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: rule}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 
 	_, err := left.Union(right)
@@ -102,13 +102,13 @@ func TestOverlayUsesOnlyExplicitRightHandRules(t *testing.T) {
 		mustRange(t, 9, 0, 17, 0),
 	}, openinghours.RejectOverlap)
 	left, _ := openinghours.NewSchedule(openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			time.Monday: leftRule, time.Tuesday: leftRule,
 		},
 	})
 	right, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "UTC",
-		Weekly: map[time.Weekday]openinghours.DayRule{
+		Weekly: map[time.Weekday]openinghours.DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			time.Monday: openinghours.Closed(),
 		},
 	})
@@ -137,13 +137,13 @@ func TestOverlayIncomingSpillOverridesOnlySpillInterval(t *testing.T) {
 		mustRange(t, 0, 0, 8, 0),
 	}, openinghours.RejectOverlap)
 	left, _ := openinghours.NewSchedule(openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Tuesday: tuesdayRule},
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Tuesday: tuesdayRule}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	mondayOvernight, _ := openinghours.OpenRanges([]openinghours.Range{
 		mustRange(t, 22, 0, 2, 0),
 	}, openinghours.RejectOverlap)
 	right, _ := openinghours.NewSchedule(openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: mondayOvernight},
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: mondayOvernight}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	overlay, err := left.Overlay(right)
 	if err != nil {

@@ -110,7 +110,7 @@ func measureElapsed(clock ElapsedClock) (elapsed func() time.Duration) {
 			elapsed = zero
 		}
 	}()
-	measurement := clock.Measure()
+	measurement := clock.Measure() //nolint:nilaway // isNilCapability above returned early for nil and typed-nil clocks.
 	if measurement == nil {
 		return zero
 	}

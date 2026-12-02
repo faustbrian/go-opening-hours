@@ -39,7 +39,7 @@ func scheduleFromMinuteIntervals(t testing.TB, intervals []minuteInterval) openi
 	}
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "UTC",
-		Weekly: map[time.Weekday]openinghours.DayRule{
+		Weekly: map[time.Weekday]openinghours.DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			time.Monday: rule,
 		},
 	})
@@ -146,7 +146,7 @@ func TestNormalizationIsIdempotentAndCanonical(t *testing.T) {
 	}
 	reverse, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "UTC",
-		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: reverseRule},
+		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: reverseRule}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -187,7 +187,7 @@ func TestQueriesAgreeWithRepresentedInstantSet(t *testing.T) {
 	}
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "UTC",
-		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: monday},
+		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: monday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		Exceptions: []openinghours.Exception{
 			addition,
 		},

@@ -54,7 +54,7 @@ func TestInstantMembershipRetainsRevisitedCaseyDates(t *testing.T) {
 			until, _ := NewLocalTime(tc.hour, 45, 0, 0)
 			interval, _ := NewRange(from, until)
 			rule, _ := OpenRanges([]Range{interval}, RejectOverlap)
-			schedule, err := NewSchedule(Config{Timezone: "UTC", Weekly: map[time.Weekday]DayRule{tc.weekday: rule}})
+			schedule, err := NewSchedule(Config{Timezone: "UTC", Weekly: map[time.Weekday]DayRule{tc.weekday: rule}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -74,7 +74,7 @@ func TestInstantMembershipRetainsRevisitedCaseyDates(t *testing.T) {
 func TestInstantMembershipDiscardsCollectedRangesOnLaterDateError(t *testing.T) {
 	date := MustDate(2026, time.January, 1)
 	schedule := internalSchedule(t, Config{
-		Weekly:       map[time.Weekday]DayRule{time.Thursday: OpenAllDay()},
+		Weekly:       map[time.Weekday]DayRule{time.Thursday: OpenAllDay()}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		EffectiveEnd: &date, OutsideEffective: OutsideError,
 	})
 	start := time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)

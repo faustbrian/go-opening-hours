@@ -30,7 +30,7 @@ func TestOvernightSpillIsOpenOnFollowingDate(t *testing.T) {
 	}
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "Europe/Helsinki",
-		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: monday},
+		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: monday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -78,7 +78,7 @@ func TestFollowingDateClosureSuppressesOvernightSpill(t *testing.T) {
 	}
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone:   "Europe/Helsinki",
-		Weekly:     map[time.Weekday]openinghours.DayRule{time.Monday: monday},
+		Weekly:     map[time.Weekday]openinghours.DayRule{time.Monday: monday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		Exceptions: []openinghours.Exception{closure},
 	})
 	if err != nil {
@@ -116,7 +116,7 @@ func TestExceptionAdditionAndSubtractionComposeByPriority(t *testing.T) {
 	})
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone:   "UTC",
-		Weekly:     map[time.Weekday]openinghours.DayRule{time.Monday: monday},
+		Weekly:     map[time.Weekday]openinghours.DayRule{time.Monday: monday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		Exceptions: []openinghours.Exception{removal, addition},
 	})
 	if err != nil {

@@ -37,7 +37,7 @@ func TestMaximumCompositionPreservesCanonicalAndCompiledQueries(t *testing.T) {
 	}
 	leaf, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "UTC",
-		Weekly: map[time.Weekday]openinghours.DayRule{
+		Weekly: map[time.Weekday]openinghours.DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			time.Monday: openinghours.OpenAllDay(), time.Tuesday: rule,
 		},
 		Exceptions: []openinghours.Exception{exception},
@@ -46,7 +46,7 @@ func TestMaximumCompositionPreservesCanonicalAndCompiledQueries(t *testing.T) {
 		t.Fatal(err)
 	}
 	plain, err := openinghours.NewSchedule(openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: openinghours.OpenAllDay()},
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: openinghours.OpenAllDay()}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -94,7 +94,7 @@ func TestIndexPreservesQueriesAndIsSafeForConcurrentReads(t *testing.T) {
 	item, _ := openinghours.NewRange(start, end)
 	rule, _ := openinghours.OpenRanges([]openinghours.Range{item}, openinghours.RejectOverlap)
 	schedule, _ := openinghours.NewSchedule(openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: rule},
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: rule}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	index, err := compile.New(schedule)
 	if err != nil {

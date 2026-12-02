@@ -73,7 +73,7 @@ func TestResolveLocalRequiresFoldPolicy(t *testing.T) {
 func TestIsOpenLocalRequiresExplicitGapAndFoldResolution(t *testing.T) {
 	helsinki, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "Europe/Helsinki",
-		Weekly: map[time.Weekday]openinghours.DayRule{
+		Weekly: map[time.Weekday]openinghours.DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			time.Sunday: openinghours.OpenAllDay(),
 		},
 	})
@@ -92,7 +92,7 @@ func TestIsOpenLocalRequiresExplicitGapAndFoldResolution(t *testing.T) {
 
 	newYork, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "America/New_York",
-		Weekly: map[time.Weekday]openinghours.DayRule{
+		Weekly: map[time.Weekday]openinghours.DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			time.Sunday: openinghours.OpenAllDay(),
 		},
 	})
@@ -154,7 +154,7 @@ func TestIsOpenAtInstantCoversBothFoldOccurrences(t *testing.T) {
 	}, openinghours.RejectOverlap)
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "America/New_York",
-		Weekly:   map[time.Weekday]openinghours.DayRule{time.Sunday: sunday},
+		Weekly:   map[time.Weekday]openinghours.DayRule{time.Sunday: sunday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -180,7 +180,7 @@ func TestNextTransitionIsBoundedAndEndExclusive(t *testing.T) {
 	}, openinghours.RejectOverlap)
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "UTC",
-		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: monday},
+		Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: monday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	if err != nil {
 		t.Fatal(err)

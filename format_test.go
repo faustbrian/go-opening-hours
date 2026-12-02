@@ -26,7 +26,7 @@ func TestHumanSummaryIsSeparateFromCanonicalEncoding(t *testing.T) {
 	end := openinghours.MustDate(2026, time.December, 31)
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "Europe/Helsinki",
-		Weekly: map[time.Weekday]openinghours.DayRule{
+		Weekly: map[time.Weekday]openinghours.DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			time.Sunday: openinghours.Closed(), time.Monday: ranged,
 			time.Tuesday: openinghours.OpenAllDay(),
 		},

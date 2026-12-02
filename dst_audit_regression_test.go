@@ -66,7 +66,7 @@ func r04Fixture(t *testing.T) (openinghours.Schedule, r04Oracle) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	schedule, err := openinghours.NewSchedule(openinghours.Config{Timezone: "America/New_York", Weekly: map[time.Weekday]openinghours.DayRule{time.Sunday: day}})
+	schedule, err := openinghours.NewSchedule(openinghours.Config{Timezone: "America/New_York", Weekly: map[time.Weekday]openinghours.DayRule{time.Sunday: day}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	if err != nil {
 		t.Fatal(err)
 	}

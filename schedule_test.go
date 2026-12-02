@@ -57,7 +57,7 @@ func TestScheduleNormalizesAndCopiesWeeklyRanges(t *testing.T) {
 	}
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "Europe/Helsinki",
-		Weekly: map[time.Weekday]openinghours.DayRule{
+		Weekly: map[time.Weekday]openinghours.DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			time.Monday: monday,
 		},
 	})

@@ -17,7 +17,7 @@ func testSchedule(t testing.TB) openinghours.Schedule {
 	item, _ := openinghours.NewRange(start, end)
 	rule, _ := openinghours.OpenRanges([]openinghours.Range{item}, openinghours.RejectOverlap)
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: rule},
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: rule}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	if err != nil {
 		t.Fatal(err)

@@ -148,8 +148,8 @@ func TestScheduleConstructorRejectsEveryInvalidBoundary(t *testing.T) {
 		{"start", Config{Timezone: "UTC", EffectiveStart: &invalidDate}, CodeInvalidDate},
 		{"end", Config{Timezone: "UTC", EffectiveEnd: &invalidDate}, CodeInvalidDate},
 		{"reversed", Config{Timezone: "UTC", EffectiveStart: &validDate, EffectiveEnd: datePointer(MustDate(2025, time.December, 31))}, CodeInvalidInterval},
-		{"weekday", Config{Timezone: "UTC", Weekly: map[time.Weekday]DayRule{time.Weekday(9): Closed()}}, CodeInvalidWeekday},
-		{"state", Config{Timezone: "UTC", Weekly: map[time.Weekday]DayRule{time.Monday: {state: DayState(9)}}}, CodeInvalidState},
+		{"weekday", Config{Timezone: "UTC", Weekly: map[time.Weekday]DayRule{time.Weekday(9): Closed()}}, CodeInvalidWeekday},     //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
+		{"state", Config{Timezone: "UTC", Weekly: map[time.Weekday]DayRule{time.Monday: {state: DayState(9)}}}, CodeInvalidState}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		{"empty set", Config{Timezone: "UTC", ExceptionSets: []ExceptionSet{{}}}, CodeInvalidState},
 		{"conflict policy", Config{Timezone: "UTC", ConflictPolicy: ConflictPolicy(9)}, CodeInvalidState},
 	}
@@ -540,7 +540,7 @@ func TestWireCompositionAndExceptionMatrix(t *testing.T) {
 	end := MustDate(2026, time.December, 31)
 	rule := internalRule(t, internalRange(t, 9, 0, 17, 0))
 	base := internalSchedule(t, Config{
-		Weekly:           map[time.Weekday]DayRule{time.Monday: rule},
+		Weekly:           map[time.Weekday]DayRule{time.Monday: rule}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		Metadata:         Metadata{Label: "label", Source: "source", Revision: "revision"},
 		EffectiveStart:   &start,
 		EffectiveEnd:     &end,

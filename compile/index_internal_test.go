@@ -19,7 +19,7 @@ func TestParseIndexRejectsMalformedJSON(t *testing.T) {
 
 func TestParseIndexPreservesCanonicalOpenQuery(t *testing.T) {
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			time.Monday: openinghours.OpenAllDay(),
 		},
 	})

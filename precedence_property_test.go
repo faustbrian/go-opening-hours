@@ -56,7 +56,7 @@ func TestExceptionPrecedenceIsStableAcrossEveryInsertionOrder(t *testing.T) {
 		}
 		schedule, err := openinghours.NewSchedule(openinghours.Config{
 			Timezone:       "UTC",
-			Weekly:         map[time.Weekday]openinghours.DayRule{time.Monday: baseRule},
+			Weekly:         map[time.Weekday]openinghours.DayRule{time.Monday: baseRule}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			Exceptions:     input,
 			ConflictPolicy: openinghours.ResolveCanonical,
 		})

@@ -114,7 +114,7 @@ func TestLocalAndInstantQueryFailureMatrix(t *testing.T) {
 }
 
 func TestEffectiveRangesFullDayAndConsecutiveInstantMerge(t *testing.T) {
-	schedule := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{
+	schedule := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		time.Thursday: OpenAllDay(), time.Friday: OpenAllDay(),
 	}})
 	date := MustDate(2026, time.January, 1)
@@ -216,7 +216,7 @@ func TestDSTResolutionFailureMatrixAndGapBoundary(t *testing.T) {
 
 func TestObservationTransitionOutcomesAndBounds(t *testing.T) {
 	rule := internalRule(t, internalRange(t, 9, 0, 10, 0))
-	schedule := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Monday: rule}})
+	schedule := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Monday: rule}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	instant := time.Date(2026, time.January, 5, 8, 0, 0, 0, time.UTC)
 	var observation Observation
 	transition, err := schedule.ObserveNextTransition(instant, 2*time.Hour, nil, func(value Observation) { observation = value })
@@ -333,7 +333,7 @@ func TestMalformedCompositionPropagatesQueryErrors(t *testing.T) {
 	); !IsCode(err, CodeOutsideEffectiveRange) || observed.Outcome != OutcomeError {
 		t.Fatalf("observed error = %#v, %v", observed, err)
 	}
-	open := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Thursday: OpenAllDay()}})
+	open := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Thursday: OpenAllDay()}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	if result, err := open.ObserveIsOpen(
 		time.Date(2026, time.January, 1, 12, 0, 0, 0, time.UTC),
 		nil,
@@ -432,7 +432,7 @@ func TestRangeCardinalityAndCivilBoundaryLimits(t *testing.T) {
 	if ranges, err := empty.EffectiveInstantRanges(maximumStart, maximumStart.Add(time.Hour)); err != nil || len(ranges) != 0 {
 		t.Fatalf("maximum-date empty ranges = %#v, %v", ranges, err)
 	}
-	full := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{maximum.Weekday(): OpenAllDay()}})
+	full := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{maximum.Weekday(): OpenAllDay()}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	if _, err := full.EffectiveInstantRanges(maximumStart, maximumStart.Add(time.Hour)); !IsCode(err, CodeInvalidDate) {
 		t.Fatalf("maximum-date boundary error = %v", err)
 	}
@@ -481,7 +481,7 @@ func TestTransitionSearchEdgeMatrix(t *testing.T) {
 	closing := internalTime(t, 10, 0)
 	rangeValue, _ := NewRange(opening, closing)
 	rule, _ := OpenRanges([]Range{rangeValue}, RejectOverlap)
-	timed := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{date.Weekday(): rule}})
+	timed := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{date.Weekday(): rule}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	before := time.Date(2026, time.January, 1, 9, 0, 0, 0, time.UTC)
 	if _, err := timed.NextOpening(before, time.Hour); !IsCode(err, CodeSearchExhausted) {
 		t.Fatalf("typed transition deadline error = %v", err)
@@ -494,7 +494,7 @@ func TestTransitionSearchEdgeMatrix(t *testing.T) {
 
 	end := date
 	outside := internalSchedule(t, Config{
-		Weekly:       map[time.Weekday]DayRule{date.Weekday(): OpenAllDay()},
+		Weekly:       map[time.Weekday]DayRule{date.Weekday(): OpenAllDay()}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		EffectiveEnd: &end, OutsideEffective: OutsideError,
 	})
 	if _, err := outside.NextTransition(instant, 24*time.Hour); !IsCode(err, CodeOutsideEffectiveRange) {

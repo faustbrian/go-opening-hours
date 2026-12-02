@@ -20,7 +20,7 @@ func TestEffectiveRangesExposeSubtractionFragments(t *testing.T) {
 		Priority: 10, Source: "maintenance", Revision: "1",
 	})
 	schedule, _ := openinghours.NewSchedule(openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: monday},
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: monday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		Exceptions: []openinghours.Exception{removal},
 	})
 
@@ -38,7 +38,7 @@ func TestEffectiveRangesExposeSubtractionFragments(t *testing.T) {
 func TestOpenDurationUsesElapsedTimeAcrossDSTFold(t *testing.T) {
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "America/New_York",
-		Weekly:   map[time.Weekday]openinghours.DayRule{time.Sunday: openinghours.OpenAllDay()},
+		Weekly:   map[time.Weekday]openinghours.DayRule{time.Sunday: openinghours.OpenAllDay()}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -60,7 +60,7 @@ func TestPreviousTransitionAndTypedOpeningClosingSearch(t *testing.T) {
 		mustRange(t, 9, 0, 10, 0),
 	}, openinghours.RejectOverlap)
 	schedule, _ := openinghours.NewSchedule(openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: monday},
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: monday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	at := time.Date(2026, time.January, 5, 9, 30, 0, 0, time.UTC)
 
@@ -85,7 +85,7 @@ func TestEffectiveInstantRangesClipsToCallerInterval(t *testing.T) {
 		mustRange(t, 9, 0, 12, 0),
 	}, openinghours.RejectOverlap)
 	schedule, _ := openinghours.NewSchedule(openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: monday},
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: monday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	})
 	start := time.Date(2026, time.January, 5, 10, 0, 0, 0, time.UTC)
 	end := time.Date(2026, time.January, 5, 11, 0, 0, 0, time.UTC)

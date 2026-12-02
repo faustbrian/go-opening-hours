@@ -110,7 +110,7 @@ func FuzzScheduleConstruction(f *testing.F) {
 			rule = openinghours.Closed()
 		}
 		_, _ = openinghours.NewSchedule(openinghours.Config{
-			Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{day: rule},
+			Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{day: rule}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		})
 	})
 }

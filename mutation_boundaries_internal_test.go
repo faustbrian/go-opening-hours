@@ -141,7 +141,7 @@ func TestMetadataSummaryAndValueBoundaries(t *testing.T) {
 	}
 
 	left := internalSchedule(t, Config{})
-	right := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Thursday: OpenAllDay()}})
+	right := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Thursday: OpenAllDay()}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	if left.SemanticallyEqual(right) {
 		t.Fatal("semantically different schedules compare equal")
 	}
@@ -274,7 +274,7 @@ func TestQueryExplanationAndOverlayBoundaries(t *testing.T) {
 	tuesday := MustDate(2026, time.January, 6)
 	overnight := internalRule(t, internalRange(t, 22, 0, 2, 0))
 	current := internalRule(t, internalRange(t, 3, 0, 4, 0))
-	schedule := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{
+	schedule := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		time.Monday:  overnight,
 		time.Tuesday: current,
 	}})
@@ -288,7 +288,7 @@ func TestQueryExplanationAndOverlayBoundaries(t *testing.T) {
 		t.Fatalf("current opening after spill = %#v, error=%v", currentOpening, err)
 	}
 
-	spillOnly := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Monday: overnight}})
+	spillOnly := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Monday: overnight}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	mask, err := spillOnly.overlayMask(tuesday)
 	wantEnd := int64(2 * time.Hour)
 	if err != nil || len(mask) != 1 || mask[0] != (segment{start: 0, end: wantEnd}) {
@@ -300,7 +300,7 @@ func TestQueryExplanationAndOverlayBoundaries(t *testing.T) {
 
 	earliest := MustDate(1, time.January, 1)
 	earliestRule := internalRule(t, internalRange(t, 3, 0, 4, 0))
-	earliestSchedule := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{
+	earliestSchedule := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		earliest.Weekday(): earliestRule,
 	}})
 	earliestOpening, err := earliestSchedule.IsOpenLocal(earliest, internalTime(t, 3, 30), RejectDST)
@@ -349,7 +349,7 @@ func TestEffectiveRangeAndSearchBoundaries(t *testing.T) {
 	}
 
 	rule := internalRule(t, internalRange(t, 9, 0, 10, 0))
-	timed := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Thursday: rule}})
+	timed := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Thursday: rule}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	before := time.Date(2026, time.January, 1, 8, 0, 0, 0, time.UTC)
 	atDeadline, err := timed.NextTransition(before, time.Hour)
 	if err != nil || !atDeadline.Instant.Equal(before.Add(time.Hour)) {
@@ -367,7 +367,7 @@ func TestEffectiveRangeAndSearchBoundaries(t *testing.T) {
 		t.Fatalf("advanced typed transition cursor = %v", advanced)
 	}
 	previousDayRule := internalRule(t, internalRange(t, 20, 0, 21, 0))
-	previousDay := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Wednesday: previousDayRule}})
+	previousDay := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{time.Wednesday: previousDayRule}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	previous, err := previousDay.PreviousTransition(
 		time.Date(2026, time.January, 1, 12, 0, 0, 0, time.UTC), 24*time.Hour,
 	)
@@ -376,7 +376,7 @@ func TestEffectiveRangeAndSearchBoundaries(t *testing.T) {
 	}
 	earliestDate := MustDate(1, time.January, 1)
 	earliestRule := internalRule(t, internalRange(t, 0, 30, 1, 0))
-	earliestSchedule := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{
+	earliestSchedule := internalSchedule(t, Config{Weekly: map[time.Weekday]DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		earliestDate.Weekday(): earliestRule,
 	}})
 	earliestPrevious, err := earliestSchedule.PreviousTransition(
@@ -389,7 +389,7 @@ func TestEffectiveRangeAndSearchBoundaries(t *testing.T) {
 
 	effectiveEnd := date
 	outside := internalSchedule(t, Config{
-		Weekly:       map[time.Weekday]DayRule{time.Thursday: OpenAllDay(), time.Friday: OpenAllDay()},
+		Weekly:       map[time.Weekday]DayRule{time.Thursday: OpenAllDay(), time.Friday: OpenAllDay()}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		EffectiveEnd: &effectiveEnd, OutsideEffective: OutsideError,
 	})
 	dayEnd := start.Add(24 * time.Hour)

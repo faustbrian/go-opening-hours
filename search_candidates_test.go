@@ -34,7 +34,7 @@ func r04PinnedSchedule(t *testing.T, startHour, startMinute, endHour, endMinute 
 	if err != nil {
 		t.Fatal(err)
 	}
-	schedule, err := NewSchedule(Config{Timezone: "UTC", Weekly: map[time.Weekday]DayRule{time.Sunday: day}})
+	schedule, err := NewSchedule(Config{Timezone: "UTC", Weekly: map[time.Weekday]DayRule{time.Sunday: day}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -117,7 +117,7 @@ func TestSearchFoldAcrossCivilMidnight(t *testing.T) {
 	end, _ := NewLocalTime(23, 45, 0, 0)
 	interval, _ := NewRange(start, end)
 	day, _ := OpenRanges([]Range{interval}, RejectOverlap)
-	schedule, err := NewSchedule(Config{Timezone: "UTC", Weekly: map[time.Weekday]DayRule{time.Thursday: day}})
+	schedule, err := NewSchedule(Config{Timezone: "UTC", Weekly: map[time.Weekday]DayRule{time.Thursday: day}}) //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	if err != nil {
 		t.Fatal(err)
 	}

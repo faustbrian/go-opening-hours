@@ -18,7 +18,7 @@ func BenchmarkConstruction(b *testing.B) {
 	for range b.N {
 		_, _ = openinghours.NewSchedule(openinghours.Config{
 			Timezone: "Europe/Helsinki",
-			Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: rule},
+			Weekly:   map[time.Weekday]openinghours.DayRule{time.Monday: rule}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		})
 	}
 }

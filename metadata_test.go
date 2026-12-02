@@ -10,7 +10,7 @@ import (
 func TestMetadataDoesNotChangeAvailabilityButChangesSourceEquality(t *testing.T) {
 	monday, _ := openinghours.OpenRanges([]openinghours.Range{mustRange(t, 9, 0, 12, 0)}, openinghours.RejectOverlap)
 	base := openinghours.Config{
-		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: monday},
+		Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{time.Monday: monday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 	}
 	leftConfig := base
 	leftConfig.Metadata = openinghours.Metadata{Label: "Store", Source: "track", Revision: "1"}
@@ -36,7 +36,7 @@ func TestEffectiveRangeDefaultsClosedOutsideInclusiveDates(t *testing.T) {
 	end := openinghours.MustDate(2026, time.January, 6)
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone: "UTC",
-		Weekly: map[time.Weekday]openinghours.DayRule{
+		Weekly: map[time.Weekday]openinghours.DayRule{ //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 			time.Monday: rule, time.Tuesday: rule, time.Wednesday: rule,
 		},
 		EffectiveStart: &start,

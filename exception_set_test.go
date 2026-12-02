@@ -121,7 +121,7 @@ func TestExceptionAdmissionPreservesValidationOrder(t *testing.T) {
 		{"timezone", openinghours.Config{Timezone: "invalid", Exceptions: oversized}, openinghours.CodeInvalidTimezone, "new schedule"},
 		{"metadata", openinghours.Config{Timezone: "UTC", Metadata: openinghours.Metadata{Label: strings.Repeat("x", 257)}, Exceptions: oversized}, openinghours.CodeLimitExceeded, "validate metadata"},
 		{"date", openinghours.Config{Timezone: "UTC", EffectiveStart: &invalidDate, Exceptions: oversized}, openinghours.CodeInvalidDate, "new schedule"},
-		{"weekday", openinghours.Config{Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{8: openinghours.Closed()}, Exceptions: oversized}, openinghours.CodeInvalidWeekday, "new schedule"},
+		{"weekday", openinghours.Config{Timezone: "UTC", Weekly: map[time.Weekday]openinghours.DayRule{8: openinghours.Closed()}, Exceptions: oversized}, openinghours.CodeInvalidWeekday, "new schedule"}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		{"invalid set", openinghours.Config{Timezone: "UTC", Exceptions: oversized, ExceptionSets: []openinghours.ExceptionSet{{}}}, openinghours.CodeInvalidState, "new schedule"},
 		{"direct limit", openinghours.Config{Timezone: "UTC", Exceptions: oversized}, openinghours.CodeLimitExceeded, "new schedule"},
 	} {

@@ -20,7 +20,7 @@ func TestCanonicalJSONIsStableAndRoundTrips(t *testing.T) {
 	})
 	schedule, err := openinghours.NewSchedule(openinghours.Config{
 		Timezone:   "Europe/Helsinki",
-		Weekly:     map[time.Weekday]openinghours.DayRule{time.Monday: monday},
+		Weekly:     map[time.Weekday]openinghours.DayRule{time.Monday: monday}, //nolint:exhaustive // the test schedule is a sparse week; omitted days are closed.
 		Exceptions: []openinghours.Exception{closure},
 	})
 	if err != nil {

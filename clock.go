@@ -37,7 +37,7 @@ func clockInstant(clock Clock) (instant time.Time, ok bool) {
 		}
 	}()
 
-	return clock.Now(), true
+	return clock.Now(), true //nolint:nilaway // the only caller, IsOpenNow, rejects nil and typed-nil clocks with isNilCapability first.
 }
 
 func isNilCapability(value any) bool {
