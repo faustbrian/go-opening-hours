@@ -1,0 +1,341 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "algebra_property_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "6bbd217d7145e646cdc63a07aefc7d80044b88c7556010ac6f9456ec463dc9c7",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "algebra_property_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "c85a008d791c96efbba1ab81abcea27cad75ad4f2f0fcfbe671591484f216a51",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "algebra_property_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "f6ef047942e44839b2dc002668de34257414c93f1ca72d529ba94df3dfb1fce3",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "availability_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "7ada53f269e0ab3d83b96c17f046c4653e9778e8278ab17b690f35c6e063896d",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "availability_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "a9bc40dc5cfcf96900bee32b9fb239be748d604224f444b18f5d4f9cbcb50f99",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "availability_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "cbd80ee3a3463118eb3258da1613d3b5e05cebf5ab20cc00a848c4962dbec1b6",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "benchmark_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "c9083c3c99e2fac9f8668c822a5e1716885a5028af850e40079a6586b809f671",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "compile/index_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "699c478778a44f47a0964b4c63968f4c5f3503d678d38e169c8145812ad8ff7a",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "compile/index_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "5431cd1d9524b14253a4fc57aa0dcaf8865b4c558462651bd9caf0bfe652afb4",
+      "count": 2
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "compile/index_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "aadd00bb654d08e5fea07cd9c05da10d5d873bf9cc69f74db9cbb0941613f33f",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "composition_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "3d183373ff74e08bc49399c49dbdeb2d04db1b24dc84665b5006aca23cd715cd",
+      "count": 2
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "composition_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "71f9f2be320ca08ee9108e1c214d0ff2446bb2d816b48b10b6a888cf4e0e38cf",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "composition_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "b54f9fc760f75fcf246aa3f8fb7b987e0951ebfc0ebcd9d6b8510164f88dfe96",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "composition_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "ff5fb5dc5002342a275c8849205dd8d6351e7c8c05c71d528db69906aafc9184",
+      "count": 2
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "dst_audit_regression_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "c0371650469ca439f39599207094b1cd88db91ae0f634ad3b6678f17cfe987ee",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "encoding_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "7b779915f8c1a0a60f933d02a041f3c10e23a76079d807987030661c9a88c389",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "exception_set_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "8ec693473ad3b9b9e6ebf8b21777ccde13b4b68271a99daf8e1f4f2854577ac7",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "format_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "2e5bb2673a98573e245820fc02a58061b2d0cfabc6cf60de3f788bb60e7ac413",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "fuzz_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "deacc4b9d7d36e0ebc0f724df597048ad2228735763bb8997330688b51fb00bd",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "hardening_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "201b28b63a0ba6449be2661d97fc9e8357c0873a6819a69eaf32ad30c7c1264c",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "hardening_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "5fb4e0b700361d7fe493b88596a6e76404e317a1937ccd513f0fcdd16e31d202",
+      "count": 2
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "instant_membership_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "42896aa16af308eff20657aca902a6bf365c282e5e062054ca3a28944f091f50",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "instant_membership_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "77c76a00421b5bc47e3533036d74fbb8e0ebb14db1b21f15d479d382f1c30535",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "metadata_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "5362c3ac58ef2989bf458df8205266a88fb02a435bd9747f3b4bf4bf39c258db",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "metadata_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "64a67dc6afbdb5583dcc4125b7400266ddd6b2c60f9d4e1bd576ef70747dcaf4",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "mutation_boundaries_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "622577b28f5b88455828219bf17e6dba7d6f6f9e5bf3c72f00682bbfa31ddc58",
+      "count": 4
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "mutation_boundaries_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "8c2f8307a20e5a7f0657fb3bfd174c08024a34f79732c7377de683e6f5d1b995",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "mutation_boundaries_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "f8da02b01997ca3d419124231e8be2d48194002480de1c82768e591ee6be43a5",
+      "count": 3
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "mutation_boundaries_internal_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "64479882f813b4ac44e73a7c0a472dc5aa2018f7b29772347ed2153fb9a8adcc",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "mutation_boundaries_internal_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "e412a8ee0417217df37fe256673511eafcf3f1026bdaf088ae6d4ed38358057d",
+      "count": 3
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "posix_leap_year_regression_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "0aaf3018cab5c4fb122084a4d2778e5762c5b007db297e360ddd4b4d6434d3aa",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "postgres/jsonb_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "823ef6da52f1debef47acf6c2b280c30c8471211833b12dfe84b4af1f08dc6f4",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "precedence_property_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "e1a0b740b594ae396fa248858c936c074a61a50af6fea9c40bf8450fbabe8d23",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "query_hardening_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "4bbf56c87a1c18cf2f08b2f676b6be21297efb8ed24cac883d1f60818c9243b5",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "query_hardening_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "5880532898bfa26fbdb4369f802eda3e64ee2d6fb9543143c334490eb473aab6",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "query_hardening_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "9fe2ac72c1134bbdd7490bd607341b8397dfc20d5503ef8676a239cc17003c44",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "query_hardening_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "d8e7cf37ff1c9550cc702e7069427de395f7ab2cffdca712f5f8fde0755ee88f",
+      "count": 2
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "query_hardening_internal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "fbcdd4ff288e573d83ef944add6e3b29adf26b7d6ad72cbae24615d8908b6d3c",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "query_range_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "47eb9cda2050995ecd13a32e949504f374c26a9546fe1acc96032dacabf474dd",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "query_range_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "6df10c28078dab4f4630680bd10fe55e3c5a326b1510c7524fda0e42db6519a2",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "query_range_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "c130400fe2c15bf7a836b900841650019bccfc0312f7d94011e090011676f268",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "query_range_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "d57781aec24537e8dbabdcb3aac4b0a5fa1a54eb6a68513f6a2fd8aee4faa513",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "schedule_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "2599a56e2b3541919b153d0421cb778ab2b4b35e7ca549393008587aaa79ee03",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "search_candidates_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "0f17427f728487ef15ba0490a56ccc42a14e017fa9d5a57a4a4fcbb77e591a80",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "search_candidates_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "1ccff18107d80e8811c6f38a2f1ad7fb3802ff536dd4a77d64f85c8fd8f36425",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "timezone_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "5437a553f9ca7968ce18a37a5b34a09d49c9e0c8600eaebdaa91de9db9f89f11",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "timezone_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "86459ed5f7b226df5ade169d38fb882baf5b844e96635dd1811fef36813d6dd4",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "timezone_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "d0cbfaba1d7480a12adefab6bf2966c750ab01a1b6dcfed9d0b283bfde2df8c2",
+      "count": 2
+    }
+  ]
+}
