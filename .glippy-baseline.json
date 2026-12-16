@@ -336,6 +336,13 @@
       "message_key": "missing-keys",
       "source_fingerprint": "d0cbfaba1d7480a12adefab6bf2966c750ab01a1b6dcfed9d0b283bfde2df8c2",
       "count": 2
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "value.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "aee15c558fe9b0480c87f4ee0316e1c8762093731b2b6ee922efa966da8c267b",
+      "count": 1
     }
   ]
 }
