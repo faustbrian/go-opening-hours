@@ -34,9 +34,8 @@ parity and intentionally distinct wrapper/error identities remain supported.
 Weekly and exception semantics, finite limits, diagnostic privacy, failed
 receiver atomicity and canonical wire version 1 are unchanged.
 
-Historical `api/baseline.txt` remains untouched. `api/v3.txt` was generated
-with Go 1.27.1 `go doc -all` over the fourteen packages selected in
-`.golib.yaml`, with the candidate Opening module and exact integrated
+The v3 API projection was generated with Go 1.27.1 `go doc -all` over the
+fourteen selected packages, with the candidate Opening module and exact integrated
 Temporal source above as the only local fixture replacements. Calendar2 and
 Validation2 resolved through the public proxy and checksum database. This
 development projection now matches documentation generated from the public

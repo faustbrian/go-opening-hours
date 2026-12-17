@@ -39,6 +39,5 @@ duration semantics. The Wire registry name remains `opening-hours+json;v=1`;
 codecs and SQL values do not encode the Go module major or a frozen timezone
 database. Migration must therefore review semantics as well as nominal types.
 
-The published v5 symbol projection is `api/v5.txt`. Historical v4 tags, source
-and the published `api/v4.txt` remain intact. See [timezones](timezones.md) for
+Historical v4 tags and source remain intact. See [timezones](timezones.md) for
 the attributable bounded regression corpus and runtime timezone-data limits.

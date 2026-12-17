@@ -9,11 +9,8 @@ Earlier majors remain published but receive no further releases.
 The exposed v2.0.0 Git tag is immutable but did not complete release validation.
 
 The authoritative symbol reference is the package documentation generated from
-the source and selected for `golib api check` against `api/v6.txt`. Historical
-`api/baseline.txt`, `api/v3.txt` and the published `api/v4.txt` and `api/v5.txt`
-are retained. The
-baseline and package selection are declared in `.golib.yaml`. Key contracts
-are:
+the source. CI checks API compatibility with apidiff against the pull
+request's base. Key contracts are:
 
 | Area | Exported API |
 | --- | --- |

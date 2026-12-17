@@ -8,8 +8,8 @@ The package integrates the MIT-licensed owned modules `calendar`,
 `temporal`, `clock`, `wire` and `validation` at pinned versions; `config` is
 required only by tests. These modules retain their own copyright notices.
 
-Quality tools are invoked at pinned versions from the Makefile and scripts but
+Quality tools are pinned in `tools/go.mod` and run by `scripts/check.sh` but
 are not linked into the library. Their respective upstream licenses apply:
-golangci-lint, Staticcheck, NilAway, govulncheck, actionlint, and go-mutesting.
+glippy, govulncheck, gosec, gitleaks and apidiff.
 
 Run `go list -m all` for the complete resolved module list before redistribution.
