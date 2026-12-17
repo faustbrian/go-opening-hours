@@ -42,7 +42,6 @@ certify every current main revision or a deployed application.
 ## Maintainer, specification, and evidence references
 
 - [Performance and complexity](performance.md).
-- [Source documentation audit](source-documentation-audit.md).
 
 ## Related next steps
 

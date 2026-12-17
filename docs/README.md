@@ -13,7 +13,6 @@
 
 ## Formal contracts
 
-- [Source contract audit](source-documentation-audit.md)
 
 - [API reference](api.md)
 - [Exception precedence](precedence.md)
