@@ -123,22 +123,16 @@ Start at the [documentation index](docs/README.md). The five-minute guides cover
 [precedence](docs/precedence.md) and [normalization](docs/normalization.md).
 Owned-module integration is covered in [integrations](docs/integrations.md).
 
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.6.2/docs/ecosystem/README.md)
-and its [Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.6.2/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## Local verification
 
 ```sh
 go test ./...
 ```
 
-`make check` and `make ci` use bounded local checks with the pinned public
-verifier; `make check-full` retains full assurance. The manifest-aware Make
-route retains PostgreSQL and integration-tag requirements, unlike untagged Go
-tests. See [contributor verification](CONTRIBUTING.md#verification) for fuzz
-seeds versus active exploration, optional local mutation and timezone/database
-qualification.
+`scripts/check.sh` runs the same checks as CI, with the `integration` build
+tag. The live PostgreSQL test skips unless `POSTGRES_URL` is set; CI provides
+it. See [contributor verification](CONTRIBUTING.md#verification) for fuzz seeds
+versus active exploration and timezone/database qualification.
 
 ## Support and policy
 
