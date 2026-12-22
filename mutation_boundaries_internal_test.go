@@ -17,8 +17,11 @@ func TestCompositionAndExceptionLimitBoundaries(t *testing.T) {
 	}
 	nearLimit := Schedule{data: &scheduleData{timezone: "UTC", location: time.UTC, depth: MaxCompositionDepth - 1}}
 	maximum, err := nearLimit.Union(base)
-	if err != nil || maximum.data.depth != MaxCompositionDepth {
-		t.Fatalf("maximum composition depth = %d, error=%v", maximum.data.depth, err)
+	if err != nil {
+		t.Fatalf("maximum composition depth error = %v", err)
+	}
+	if maximum.data.depth != MaxCompositionDepth {
+		t.Fatalf("maximum composition depth = %d, want %d", maximum.data.depth, MaxCompositionDepth)
 	}
 	if _, err := maximum.Union(base); !IsCode(err, CodeLimitExceeded) {
 		t.Fatalf("composition beyond maximum error = %v", err)
@@ -251,21 +254,31 @@ func TestSegmentAndScheduleBoundaryMatrix(t *testing.T) {
 			source: "source", revision: fmt.Sprintf("revision-%d", index),
 		}
 	}
-	if schedule, err := NewSchedule(Config{Timezone: "UTC", Exceptions: maximumExceptions}); err != nil ||
-		len(schedule.data.exceptions) != maxExceptions {
-		t.Fatalf("maximum schedule exceptions = %d, error=%v", len(schedule.data.exceptions), err)
+	schedule, err := NewSchedule(Config{Timezone: "UTC", Exceptions: maximumExceptions})
+	if err != nil {
+		t.Fatalf("maximum schedule exceptions error = %v", err)
+	}
+	if len(schedule.data.exceptions) != maxExceptions {
+		t.Fatalf("maximum schedule exceptions = %d, want %d", len(schedule.data.exceptions), maxExceptions)
 	}
 	maximumExceptionSet := ExceptionSet{name: "maximum", exceptions: maximumExceptions}
-	if schedule, err := NewSchedule(Config{Timezone: "UTC", ExceptionSets: []ExceptionSet{maximumExceptionSet}}); err != nil ||
-		len(schedule.data.exceptions) != maxExceptions {
-		t.Fatalf("maximum exception-set expansion = %d, error=%v", len(schedule.data.exceptions), err)
+	schedule, err = NewSchedule(Config{Timezone: "UTC", ExceptionSets: []ExceptionSet{maximumExceptionSet}})
+	if err != nil {
+		t.Fatalf("maximum exception-set expansion error = %v", err)
+	}
+	if len(schedule.data.exceptions) != maxExceptions {
+		t.Fatalf("maximum exception-set expansion = %d, want %d", len(schedule.data.exceptions), maxExceptions)
 	}
 	mixedSet := ExceptionSet{name: "mixed", exceptions: maximumExceptions[maxExceptions-1:]}
-	if schedule, err := NewSchedule(Config{
+	schedule, err = NewSchedule(Config{
 		Timezone: "UTC", Exceptions: maximumExceptions[:maxExceptions-1],
 		ExceptionSets: []ExceptionSet{mixedSet},
-	}); err != nil || len(schedule.data.exceptions) != maxExceptions {
-		t.Fatalf("maximum mixed exception expansion = %d, error=%v", len(schedule.data.exceptions), err)
+	})
+	if err != nil {
+		t.Fatalf("maximum mixed exception expansion error = %v", err)
+	}
+	if len(schedule.data.exceptions) != maxExceptions {
+		t.Fatalf("maximum mixed exception expansion = %d, want %d", len(schedule.data.exceptions), maxExceptions)
 	}
 }
 

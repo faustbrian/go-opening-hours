@@ -198,20 +198,6 @@
       "count": 3
     },
     {
-      "rule_id": "nil-flow",
-      "path": "mutation_boundaries_internal_test.go",
-      "message_key": "nil-field-access",
-      "source_fingerprint": "64479882f813b4ac44e73a7c0a472dc5aa2018f7b29772347ed2153fb9a8adcc",
-      "count": 1
-    },
-    {
-      "rule_id": "nil-flow",
-      "path": "mutation_boundaries_internal_test.go",
-      "message_key": "nil-field-access",
-      "source_fingerprint": "e412a8ee0417217df37fe256673511eafcf3f1026bdaf088ae6d4ed38358057d",
-      "count": 3
-    },
-    {
       "rule_id": "missing-enum-map-key",
       "path": "posix_leap_year_regression_test.go",
       "message_key": "missing-keys",
